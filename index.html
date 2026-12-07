@@ -219,11 +219,32 @@ function seal(t, a, x, y, org){
     const s=(r-40)*2, img=state.logo, k=Math.min(s/img.width,s/img.height);
     ctx.save(); ctx.beginPath(); ctx.arc(0,0,r-30,0,7); ctx.clip(); ctx.fillStyle='#fff'; ctx.fill();
     ctx.drawImage(img,-img.width*k/2,-img.height*k/2,img.width*k,img.height*k); ctx.restore();
-  } else {
-    const init = (org||'C').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
-    ctx.fillStyle=t.bg; ctx.font=`700 110px 'Playfair Display'`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(init,0,6); ctx.textBaseline='alphabetic';
-  }
+  } else emblem(t.bg);
   ctx.restore();
+}
+
+// laurel wreath + star, drawn in the seal when there's no logo
+function emblem(col){
+  ctx.fillStyle=col; ctx.strokeStyle=col;
+  // star
+  ctx.beginPath();
+  for (let i=0;i<10;i++){ const r=i%2?20:46, a=-Math.PI/2+i*Math.PI/5; ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r-8); }
+  ctx.closePath(); ctx.fill();
+  // two laurel branches
+  for (const side of [-1,1]){
+    ctx.save(); ctx.scale(side,1);
+    ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,0,86,Math.PI*0.6,Math.PI*1.36); ctx.stroke();
+    for (let k=0;k<7;k++){
+      const a=Math.PI*(0.66+k*0.105), x=Math.cos(a)*86, y=Math.sin(a)*86;
+      for (const o of [-1,1]){
+        ctx.save(); ctx.translate(x,y); ctx.rotate(a+Math.PI+o*0.55);
+        ctx.beginPath(); ctx.ellipse(0,-13,5.5,13,0,0,7); ctx.fill(); ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  // ribbon tie at the bottom
+  ctx.beginPath(); ctx.arc(0,86,5,0,7); ctx.fill();
 }
 
 function signature(name, role, x, y, t, a){
