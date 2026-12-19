@@ -43,3 +43,9 @@ open index.html
 ## Built with
 
 HTML canvas · [jsPDF](https://github.com/parallax/jsPDF) · [JSZip](https://github.com/Stuk/jszip) · Playfair Display, Cormorant Garamond, Great Vibes and Inter from Google Fonts
+
+## What I learned
+
+**A browser can make PDFs and ZIP files with no server at all.** Each certificate is drawn on a canvas, turned into a PDF with jsPDF, and a hundred of them are zipped with JSZip, all on your own computer. Nothing is uploaded, which also makes it private by design.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/certify.html), where I explain the tech behind my projects in plain words.
