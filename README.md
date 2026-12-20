@@ -172,3 +172,9 @@ HTML canvas · jsPDF · JSZip · Brevo Email API (REST, `api-key` header) · Web
 - The verification key is public in a static deployment. Use verification links as convenient tamper-evident references, not as strong identity proofs.
 - Recipients are not persisted across page reloads. Reload Send and load the CSV again if needed.
 - Very large logos can approach browser storage limits; the design save fails silently in that case, but certificate generation still works.
+
+## What I learned
+
+**A browser can make PDFs and ZIP files with no server at all.** Each certificate is drawn on a canvas, turned into a PDF with jsPDF, and a hundred of them are zipped with JSZip, all on your own computer. Nothing is uploaded, which also makes it private by design.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/certify.html), where I explain the tech behind my projects in plain words.
