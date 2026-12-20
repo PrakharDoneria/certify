@@ -1,0 +1,145 @@
+.verify-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px 60px;
+}
+
+.verify-card {
+  width: 100%;
+  max-width: 760px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.verify-topline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.verify-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(201, 169, 110, 0.12);
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.verify-status {
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.verify-card h1 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.verify-card .lede {
+  margin: 0 0 24px;
+}
+
+.certificate-preview {
+  margin: 0 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbf7ee;
+}
+
+.certificate-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.verify-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  margin: 0 0 22px;
+}
+
+.verify-details div {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.verify-details dt {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.verify-details dd {
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.verify-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.verify-error {
+  padding: 18px;
+  border: 1px solid #7b2d3b;
+  border-radius: 10px;
+  background: rgba(123, 45, 59, 0.08);
+}
+
+.verify-error h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #f0b7b7;
+}
+
+.verify-error p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .verify-page {
+    padding: 20px 12px 40px;
+  }
+
+  .verify-card {
+    padding: 22px 18px;
+  }
+
+  .verify-details {
+    grid-template-columns: 1fr;
+  }
+
+  .verify-card h1 {
+    font-size: 23px;
+  }
+}

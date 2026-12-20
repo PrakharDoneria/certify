@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send certificates by email · certify.</title>
+  <meta name="description" content="Generate certificates for a CSV list and email them as PDF attachments with verification links.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/send.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="assets/js/core/config.js"></script>
+  <script defer src="assets/js/core/dom.js"></script>
+  <script defer src="assets/js/core/certificate.js"></script>
+  <script defer src="assets/js/core/fonts.js"></script>
+  <script defer src="assets/js/core/format.js"></script>
+  <script defer src="assets/js/core/renderer.js"></script>
+  <script defer src="assets/js/core/pdf.js"></script>
+  <script defer src="assets/js/lib/csv.js"></script>
+  <script defer src="assets/js/core/token.js"></script>
+  <script defer src="assets/js/core/storage.js"></script>
+  <script defer src="assets/js/core/brevo.js"></script>
+  <script defer src="assets/js/core/defaults.js"></script>
+  <script defer src="assets/js/pages/send.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="certify home">certify<span>.</span></a>
+  <nav>
+    <a href="index.html">Create</a>
+    <a href="send.html" aria-current="page">Send</a>
+    <a href="verify.html">Verify</a>
+    <a href="brevo.html">Brevo</a>
+  </nav>
+  <div class="tag">Send from your browser. Brevo keys stay in this browser.</div>
+</header>
+
+<main class="send-page">
+  <div class="send-intro">
+    <h1>Send certificates by email</h1>
+    <p class="lede">
+      Upload a CSV with <code>name</code> and <code>email</code> columns. For each person, certify. generates a certificate PDF and a verification link. Optionally send directly through Brevo's HTTPS API from this browser after configuring your API key on the <a href="brevo.html">Brevo settings page</a>, or download the PDFs and use your mail app.
+    </p>
+  </div>
+
+  <div class="send-grid">
+    <section class="panel">
+      <h2>Certificate</h2>
+
+      <div class="row">
+        <div><label>Organisation</label><input type="text" id="org" placeholder="Northwind Academy"></div>
+        <div><label>Heading</label><input type="text" id="heading" placeholder="Certificate of Achievement"></div>
+      </div>
+
+      <label>Line above the name</label>
+      <input type="text" id="presented" placeholder="This certificate is proudly presented to">
+
+      <label>Reason</label>
+      <textarea id="reason" rows="3" placeholder="for outstanding work and dedication..."></textarea>
+
+      <div class="row">
+        <div><label>Date</label><input type="date" id="date"></div>
+        <div><label>Template</label>
+          <select id="template">
+            <option value="classic">Classic</option>
+            <option value="minimal">Minimal</option>
+            <option value="midnight">Midnight</option>
+            <option value="bloom">Bloom</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Colour</label>
+      <div class="swatches" id="swatches"></div>
+
+      <div class="row">
+        <div><label>Signer 1</label><input type="text" id="s1" placeholder="Meera Nair"></div>
+        <div><label>Role</label><input type="text" id="r1" placeholder="Program Director"></div>
+      </div>
+      <div class="row">
+        <div><label>Signer 2 (optional)</label><input type="text" id="s2" placeholder="Second signer"></div>
+        <div><label>Role</label><input type="text" id="r2" placeholder="Role"></div>
+      </div>
+
+      <label class="file" style="margin-top:14px">
+        <input type="file" id="logo" accept="image/*">
+        <span id="logo-label">Add a logo (optional)</span>
+      </label>
+
+      <h2>Recipients</h2>
+      <label>CSV file (<code>name</code>, <code>email</code>, optional <code>reason</code>)</label>
+      <label class="dropzone" id="dropzone">
+        <strong>Upload a CSV file</strong>
+        <small>The first row must be the header. Example: name,email,reason</small>
+        <input type="file" id="csv" accept=".csv,text/csv">
+      </label>
+
+      <label>Or paste rows (<code>name,email[,reason]</code>)</label>
+      <textarea id="names" rows="5" placeholder="Ada Lovelace,ada@example.com&#10;Alan Turing,alan@example.com"></textarea>
+
+      <div class="recipient-summary" id="recipient-summary">No recipients loaded.</div>
+      <div class="errors" id="recipient-errors" hidden></div>
+
+      <h2>Email</h2>
+      <label>Subject</label>
+      <input type="text" id="subject" placeholder="Your certificate from {{org}}">
+
+      <label>Message</label>
+      <textarea id="message" rows="5" placeholder="Dear {{name}}, ..."></textarea>
+
+      <p class="hint">Use <code>{{name}}</code>, <code>{{org}}</code>, <code>{{id}}</code> or <code>{{verifyUrl}}</code> in the subject or message. The verification URL is generated in your browser.</p>
+
+      <h2 style="margin-top:34px">Brevo (optional)</h2>
+      <p class="hint">
+        Send directly from this browser with Brevo's HTTPS API. Configure your API key and sender on the <a href="brevo.html">Brevo settings page</a>; this page uses the saved key and never displays it. The key is stored in this browser's <code>localStorage</code> and sent to Brevo in the <code>api-key</code> header. Brevo and anyone with access to this browser/profile can see it. Use a dedicated key and revoke it when done.
+      </p>
+
+      <div class="send-actions">
+        <a class="btn ghost" id="open-brevo-settings" href="brevo.html">Open Brevo settings</a>
+        <button class="btn" id="send-brevo" disabled>Send via Brevo</button>
+        <span class="progress" id="brevo-status" role="status"></span>
+      </div>
+      <div id="brevo-results" class="results" hidden></div>
+
+      <h2 style="margin-top:34px">Sending</h2>
+      <div class="send-note">
+        <p><strong>No server of your own.</strong> Brevo handles delivery from this browser using your API key. If you don't configure Brevo, or you prefer your mail app, use <strong>Download all PDFs (ZIP)</strong> or a person's <strong>PDF</strong> button, then attach the PDF. <strong>Share</strong> uses the device share sheet when available.</p>
+        <p>The ZIP includes <code>verification-links.txt</code>. <strong>Open email draft (first)</strong> opens a <code>mailto:</code> draft for the first recipient; it cannot attach files automatically.</p>
+      </div>
+
+      <div class="send-actions">
+        <button class="btn" id="download-all" disabled>Download all PDFs (ZIP)</button>
+        <button class="btn ghost" id="open-email" disabled>Open email draft (first)</button>
+        <span class="progress" id="send-status" role="status"></span>
+      </div>
+    </section>
+
+    <aside class="panel send-preview">
+      <h2>Preview</h2>
+      <div class="canvas-wrap"><canvas id="preview" width="2480" height="1754"></canvas></div>
+      <p class="hint">The preview updates as you edit the certificate or load recipients. Prepared PDFs are not sent automatically.</p>
+      <div id="send-results" class="results" hidden></div>
+    </aside>
+  </div>
+</main>
+
+<footer>made by <a href="https://github.com/abhiramiramadas" target="_blank" rel="noopener noreferrer">abhi</a> · <a href="https://github.com/abhiramiramadas/certify" target="_blank" rel="noopener noreferrer">source</a> · small contribution by <a href="https://prakhardoneria.is-a.dev/connect/" target="_blank" rel="noopener noreferrer">prakhar</a></footer>
+</body>
+</html>

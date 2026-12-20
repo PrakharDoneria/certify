@@ -1,0 +1,140 @@
+.brevo-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.brevo-intro {
+  max-width: 780px;
+  margin: 0 auto 26px;
+}
+
+.brevo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.8fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.key-row {
+  display: flex;
+  gap: 8px;
+}
+
+.key-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.btn.small {
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.brevo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.brevo-actions .btn {
+  min-width: 0;
+}
+
+.progress {
+  flex: 1 1 220px;
+  min-height: 18px;
+}
+
+.brevo-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(201, 169, 110, 0.04);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.brevo-summary .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.brevo-summary.configured .dot {
+  background: #5fbf7a;
+}
+
+.brevo-summary strong {
+  color: var(--text);
+}
+
+.brevo-note {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(201, 169, 110, 0.04);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.brevo-note strong {
+  color: var(--text);
+}
+
+.brevo-note p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .brevo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .brevo-page {
+    padding: 20px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .brevo-actions .btn {
+    width: 100%;
+  }
+
+  .key-row {
+    flex-direction: column;
+  }
+
+  .key-row .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brevo settings · certify.</title>
+  <meta name="description" content="Save Brevo API key and sender settings for certificate email delivery in the browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/brevo.css">
+  <script defer src="assets/js/core/dom.js"></script>
+  <script defer src="assets/js/core/storage.js"></script>
+  <script defer src="assets/js/core/brevo.js"></script>
+  <script defer src="assets/js/pages/brevo.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="certify home">certify<span>.</span></a>
+  <nav>
+    <a href="index.html">Create</a>
+    <a href="send.html">Send</a>
+    <a href="verify.html">Verify</a>
+    <a href="brevo.html" aria-current="page">Brevo</a>
+  </nav>
+  <div class="tag">Brevo settings stay in this browser.</div>
+</header>
+
+<main class="brevo-page">
+  <div class="brevo-intro">
+    <h1>Brevo settings</h1>
+    <p class="lede">
+      Save your Brevo API key and sender details once. The Send page reads them and sends certificates directly from the browser. No server of your own is involved.
+    </p>
+  </div>
+
+  <div class="brevo-grid">
+    <section class="panel">
+      <h2>API key</h2>
+      <label for="brevo-key">Brevo API key</label>
+      <div class="key-row">
+        <input type="password" id="brevo-key" autocomplete="off" spellcheck="false" placeholder="xkeysib-...">
+        <button class="btn ghost small" id="toggle-brevo-key" type="button" aria-controls="brevo-key" aria-pressed="false">Show</button>
+      </div>
+      <p class="hint">
+        Generate a key in Brevo under <strong>Settings → SMTP &amp; API → API keys</strong>. It is stored in this browser's
+        <code>localStorage</code> under <code>certify.brevo.v1</code> and is sent to Brevo only when you check the key or save settings, or send from the Send page.
+      </p>
+
+      <h2>Sender</h2>
+      <div class="row">
+        <div>
+          <label for="brevo-sender-email">Sender email</label>
+          <input type="email" id="brevo-sender-email" placeholder="you@yourdomain.com">
+        </div>
+        <div>
+          <label for="brevo-sender-name">Sender name (optional)</label>
+          <input type="text" id="brevo-sender-name" placeholder="certify">
+        </div>
+      </div>
+      <p class="hint">
+        The sender address must be verified in Brevo under <strong>Settings → Senders &amp; IPs → Senders</strong>.
+      </p>
+
+      <div class="brevo-actions">
+        <button class="btn" id="save-brevo" type="button">Save settings</button>
+        <button class="btn ghost" id="check-brevo" type="button">Check key</button>
+        <button class="btn ghost" id="clear-brevo" type="button">Clear settings</button>
+        <span class="progress" id="brevo-status" role="status"></span>
+      </div>
+
+      <div class="brevo-note">
+        <p>
+          <strong>Security:</strong> a Brevo API key is an account-wide secret. Storing it in <code>localStorage</code> means any script or person with access to this browser/profile can read and use it. Use a dedicated key or account, revoke it when done, and never commit or share it.
+        </p>
+        <p>
+          Checking the key calls Brevo's <code>GET /v3/account</code>. Sending calls <code>POST /v3/smtp/email</code> from the Send page with the PDF and verification link.
+        </p>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Status</h2>
+      <div class="brevo-summary" id="brevo-summary">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="brevo-summary-text">Not configured.</span>
+      </div>
+      <p class="hint">
+        The Send page reads these settings when it loads and after a reload. It does not display the API key.
+      </p>
+      <div class="brevo-actions">
+        <a class="btn ghost" href="send.html">Open Send</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>made by <a href="https://github.com/abhiramiramadas" target="_blank" rel="noopener noreferrer">abhi</a> · <a href="https://github.com/abhiramiramadas/certify" target="_blank" rel="noopener noreferrer">source</a> · small contribution by <a href="https://prakhardoneria.is-a.dev/connect/" target="_blank" rel="noopener noreferrer">prakhar</a></footer>
+</body>
+</html>
