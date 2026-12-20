@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify certificate · certify.</title>
+  <meta name="description" content="Verify the credibility of a certify. certificate without a database.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/verify.css">
+  <script defer src="assets/js/core/config.js"></script>
+  <script defer src="assets/js/core/dom.js"></script>
+  <script defer src="assets/js/core/format.js"></script>
+  <script defer src="assets/js/core/renderer.js"></script>
+  <script defer src="assets/js/core/fonts.js"></script>
+  <script defer src="assets/js/core/token.js"></script>
+  <script defer src="assets/js/pages/verify.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="certify home">certify<span>.</span></a>
+  <nav>
+    <a href="index.html">Create</a>
+    <a href="send.html">Send</a>
+    <a href="verify.html" aria-current="page">Verify</a>
+    <a href="brevo.html">Brevo</a>
+  </nav>
+  <div class="tag">Check a certificate in seconds.</div>
+</header>
+
+<main>
+  <section class="verify-page">
+    <div class="verify-card">
+      <div class="verify-topline">
+        <span class="verify-mark" aria-hidden="true">✓</span>
+        <span>Certificate verification</span>
+      </div>
+
+      <p class="verify-status" id="status" role="status">Checking certificate…</p>
+
+      <div id="result" hidden>
+        <h1>This certificate is verified</h1>
+        <p class="lede">The details below match the certificate issued through certify. The link is encrypted and tamper-evident, and it was checked without using a database.</p>
+
+        <div class="certificate-preview"><canvas id="preview" width="2480" height="1754"></canvas></div>
+
+        <dl class="verify-details" id="details"></dl>
+
+        <p class="verify-note" id="logo-note" hidden>
+          The original certificate included an organisation logo. This web preview is text-only, so the logo is not shown here.
+        </p>
+
+        <p class="verify-note">
+          The token in the link is encrypted and authenticated with AES-256-GCM in your browser. No certificate database is used, and verification happens locally. Because the page is static, the decryption key is available to anyone who views the page, so this is convenient tamper-evident verification rather than strong public-key authenticity.
+        </p>
+
+        <div class="verify-actions">
+          <a class="btn" href="index.html">Create your own certificate</a>
+          <a class="btn ghost" href="send.html">Send certificates</a>
+        </div>
+      </div>
+
+      <div id="error" class="verify-error" hidden>
+        <h2>We could not verify this certificate</h2>
+        <p id="error-text">This verification link is invalid or has been tampered with.</p>
+        <div class="verify-actions">
+          <a class="btn" href="index.html">Create your own certificate</a>
+          <a class="btn ghost" href="send.html">Send certificates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>made by <a href="https://github.com/abhiramiramadas" target="_blank" rel="noopener noreferrer">abhi</a> · <a href="https://github.com/abhiramiramadas/certify" target="_blank" rel="noopener noreferrer">source</a> · small contribution by <a href="https://prakhardoneria.is-a.dev/connect/" target="_blank" rel="noopener noreferrer">prakhar</a></footer>
+</body>
+</html>

@@ -1,421 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>certify. Make certificates that look good</title>
-<meta name="description" content="A free certificate generator in the browser. Pick a template, type the names, download PDFs. One at a time or a hundred at once.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<style>
-:root{--bg:#0e0e10;--panel:#16161a;--line:#26262c;--text:#ececef;--muted:#8b8b95;--accent:#c9a96e}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-header{display:flex;align-items:baseline;justify-content:space-between;padding:22px 32px;border-bottom:1px solid var(--line)}
-.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;letter-spacing:-.5px}
-.logo span{color:var(--accent)}
-.tag{color:var(--muted);font-size:13px}
-main{display:grid;grid-template-columns:380px 1fr;min-height:calc(100vh - 71px)}
-aside{border-right:1px solid var(--line);padding:24px;overflow-y:auto;max-height:calc(100vh - 71px)}
-section.preview{padding:32px;display:flex;flex-direction:column;align-items:center;gap:18px;overflow:auto}
-h3{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);margin:22px 0 10px;font-weight:600}
-h3:first-child{margin-top:0}
-label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px}
-input[type=text],input[type=date],textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;outline:none;transition:border-color .15s}
-input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-textarea{resize:vertical;min-height:70px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tpl{aspect-ratio:1.414;border-radius:6px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden}
-.tpl.active{border-color:var(--accent)}
-.tpl small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.3px}
-.swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
-.sw.active{border-color:var(--text)}
-input[type=color]{width:30px;height:30px;border:none;background:none;cursor:pointer}
-.tabs{display:flex;background:var(--panel);border-radius:9px;padding:3px;margin-bottom:4px}
-.tabs button{flex:1;background:none;border:none;color:var(--muted);padding:8px;border-radius:7px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.tabs button.on{background:var(--line);color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#141414;border:none;border-radius:9px;padding:11px 18px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:transform .1s,opacity .15s}
-.btn:hover{opacity:.9}.btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:default}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.canvas-wrap{width:100%;max-width:1000px;box-shadow:0 30px 80px rgba(0,0,0,.5);border-radius:4px;overflow:hidden}
-canvas{width:100%;height:auto;display:block}
-.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.file{font-size:13px;color:var(--muted)}
-.file input{display:none}
-.file span{display:inline-block;border:1px dashed var(--line);padding:8px 12px;border-radius:8px;cursor:pointer}
-.file span:hover{border-color:var(--accent);color:var(--text)}
-.bulk-nav{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
-.bulk-nav button{background:var(--panel);border:1px solid var(--line);color:var(--text);width:30px;height:30px;border-radius:50%;cursor:pointer}
-.progress{font-size:13px;color:var(--accent);min-height:18px}
-footer{font-size:12px;color:var(--muted);text-align:center;padding:4px 0 10px}
-footer a{color:var(--muted)}
-@media(max-width:860px){main{grid-template-columns:1fr}aside{max-height:none;border-right:none;border-bottom:1px solid var(--line)}}
-</style>
-  <script defer src="https://abhi-radar.vercel.app/r.js" data-site="certify"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>certify. Make certificates that look good</title>
+  <meta name="description" content="A free certificate generator in the browser. Pick a template, type the names, download PDFs. One at a time or a hundred at once.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/generator.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script defer src="assets/js/core/config.js"></script>
+  <script defer src="assets/js/core/dom.js"></script>
+  <script defer src="assets/js/core/certificate.js"></script>
+  <script defer src="assets/js/core/fonts.js"></script>
+  <script defer src="assets/js/core/format.js"></script>
+  <script defer src="assets/js/core/renderer.js"></script>
+  <script defer src="assets/js/core/pdf.js"></script>
+  <script defer src="assets/js/lib/csv.js"></script>
+  <script defer src="assets/js/core/token.js"></script>
+  <script defer src="assets/js/core/storage.js"></script>
+  <script defer src="assets/js/pages/generator.js"></script>
 </head>
 <body>
 <header>
-  <div class="logo">certify<span>.</span></div>
-  <div class="tag">Certificates in your browser. Nothing gets uploaded.</div>
+  <a class="logo" href="index.html" aria-label="certify home">certify<span>.</span></a>
+  <nav>
+    <a href="index.html" aria-current="page">Create</a>
+    <a href="send.html">Send</a>
+    <a href="verify.html">Verify</a>
+    <a href="brevo.html">Brevo</a>
+  </nav>
+  <div class="tag">Certificates in your browser. Verification links are encrypted locally.</div>
 </header>
+
 <main>
-<aside>
-  <h3>Template</h3>
-  <div class="templates" id="templates"></div>
+  <aside>
+    <h3>Template</h3>
+    <div class="templates" id="templates"></div>
 
-  <h3>Colour</h3>
-  <div class="swatches" id="swatches"></div>
+    <h3>Colour</h3>
+    <div class="swatches" id="swatches"></div>
 
-  <h3>Words</h3>
-  <label>Heading</label>
-  <input type="text" id="heading" value="Certificate of Achievement">
-  <label>Line above the name</label>
-  <input type="text" id="presented" value="This certificate is proudly presented to">
+    <h3>Words</h3>
+    <label>Heading</label>
+    <input type="text" id="heading" value="Certificate of Achievement">
+    <label>Line above the name</label>
+    <input type="text" id="presented" value="This certificate is proudly presented to">
 
-  <div class="tabs" style="margin-top:14px">
-    <button id="tab-one" class="on">One person</button>
-    <button id="tab-bulk">Many people</button>
-  </div>
-  <div id="one">
-    <label>Name</label>
-    <input type="text" id="name" value="Abhirami Ramadas">
-  </div>
-  <div id="bulk" hidden>
-    <label>One name per line, or upload a CSV with a <b>name</b> column (an optional <b>reason</b> column overrides the reason below)</label>
-    <textarea id="names" rows="6" placeholder="Ada Lovelace&#10;Alan Turing&#10;Grace Hopper"></textarea>
-    <label class="file" style="margin-top:8px"><input type="file" id="csv" accept=".csv,text/csv"><span>Upload CSV</span></label>
-  </div>
+    <div class="tabs" style="margin-top:14px">
+      <button id="tab-one" class="on" type="button">One person</button>
+      <button id="tab-bulk" type="button">Many people</button>
+    </div>
+    <div id="one">
+      <label>Name</label>
+      <input type="text" id="name" value="Abhirami Ramadas">
+    </div>
+    <div id="bulk" hidden>
+      <label>One name per line, or upload a CSV with a <b>name</b> column (an optional <b>reason</b> column overrides the reason below)</label>
+      <textarea id="names" rows="6" placeholder="Ada Lovelace&#10;Alan Turing&#10;Grace Hopper"></textarea>
+      <label class="file" style="margin-top:8px"><input type="file" id="csv" accept=".csv,text/csv"><span>Upload CSV</span></label>
+    </div>
 
-  <label>Reason</label>
-  <textarea id="reason">for outstanding work and dedication in completing the Advanced Web Development program with distinction.</textarea>
+    <label>Reason</label>
+    <textarea id="reason">for outstanding work and dedication in completing the Advanced Web Development program with distinction.</textarea>
 
-  <h3>Details</h3>
-  <div class="row">
-    <div><label>Date</label><input type="date" id="date"></div>
-    <div><label>Certificate ID</label><input type="text" id="cid" placeholder="auto"></div>
-  </div>
-  <div class="row">
-    <div><label>Signer 1</label><input type="text" id="s1" value="Meera Nair"></div>
-    <div><label>Role</label><input type="text" id="r1" value="Program Director"></div>
-  </div>
-  <div class="row">
-    <div><label>Signer 2 (optional)</label><input type="text" id="s2" value=""></div>
-    <div><label>Role</label><input type="text" id="r2" value=""></div>
-  </div>
-  <label>Organisation</label>
-  <input type="text" id="org" value="Northwind Academy">
-  <label class="file" style="margin-top:12px"><input type="file" id="logo" accept="image/*"><span id="logo-label">Add a logo (optional)</span></label>
-  <p class="hint" style="margin-top:14px">Signatures are typed in a script font. Everything runs in your browser, and names never leave your computer.</p>
-</aside>
+    <h3>Details</h3>
+    <div class="row">
+      <div><label>Date</label><input type="date" id="date"></div>
+      <div><label>Certificate ID</label><input type="text" id="cid" placeholder="auto"></div>
+    </div>
+    <div class="row">
+      <div><label>Signer 1</label><input type="text" id="s1" value="Meera Nair"></div>
+      <div><label>Role</label><input type="text" id="r1" value="Program Director"></div>
+    </div>
+    <div class="row">
+      <div><label>Signer 2 (optional)</label><input type="text" id="s2" value=""></div>
+      <div><label>Role</label><input type="text" id="r2" value=""></div>
+    </div>
+    <label>Organisation</label>
+    <input type="text" id="org" value="Northwind Academy">
+    <label class="file" style="margin-top:12px"><input type="file" id="logo" accept="image/*"><span id="logo-label">Add a logo (optional)</span></label>
+    <p class="hint" style="margin-top:14px">Signatures are typed in a script font. Certificates are generated in your browser, and PDF downloads stay on your computer. The verification link is encrypted in your browser with AES-256-GCM and checked locally; no database is used. The design, including your logo, is saved in this browser so Send can pick up where you left off. The link never contains your email address.</p>
+  </aside>
 
-<section class="preview">
-  <div class="canvas-wrap"><canvas id="c" width="2480" height="1754"></canvas></div>
-  <div class="bulk-nav" id="bulk-nav" hidden>
-    <button id="prev" aria-label="Previous">‹</button><span id="count"></span><button id="next" aria-label="Next">›</button>
-  </div>
-  <div class="actions" id="one-actions">
-    <button class="btn" id="dl-pdf">Download PDF</button>
-    <button class="btn ghost" id="dl-png">Download PNG</button>
-  </div>
-  <div class="actions" id="bulk-actions" hidden>
-    <button class="btn" id="dl-zip">Download all (ZIP of PDFs)</button>
-    <button class="btn ghost" id="dl-merged">One PDF, every page</button>
-  </div>
-  <div class="progress" id="progress"></div>
-  <footer>made by <a href="https://github.com/abhiramiramadas">abhi</a> · <a href="https://github.com/abhiramiramadas/certify">source</a></footer>
-</section>
+  <section class="preview">
+    <div class="canvas-wrap"><canvas id="c" width="2480" height="1754"></canvas></div>
+    <div class="bulk-nav" id="bulk-nav" hidden>
+      <button id="prev" aria-label="Previous">‹</button><span id="count"></span><button id="next" aria-label="Next">›</button>
+    </div>
+    <div class="actions" id="one-actions">
+      <button class="btn" id="dl-pdf">Download PDF</button>
+      <button class="btn ghost" id="dl-png">Download PNG</button>
+    </div>
+    <div class="actions" id="bulk-actions" hidden>
+      <button class="btn" id="dl-zip">Download all (ZIP of PDFs)</button>
+      <button class="btn ghost" id="dl-merged">One PDF, every page</button>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="copy-link">Copy verification link</button>
+      <button class="btn ghost" id="prepare-send">Prepare to send</button>
+    </div>
+    <div class="hint" id="link-status" role="status"></div>
+    <div class="progress" id="progress"></div>
+    <footer>made by <a href="https://github.com/abhiramiramadas" target="_blank" rel="noopener noreferrer">abhi</a> · <a href="https://github.com/abhiramiramadas/certify" target="_blank" rel="noopener noreferrer">source</a> · small contribution by <a href="https://prakhardoneria.is-a.dev/connect/" target="_blank" rel="noopener noreferrer">prakhar</a></footer>
+  </section>
 </main>
-
-<script>
-const W = 2480, H = 1754;
-const $ = id => document.getElementById(id);
-const cv = $('c'), ctx = cv.getContext('2d');
-
-const TEMPLATES = {
-  classic:  {label:'Classic',  bg:'#fbf7ee', ink:'#2b2620', soft:'#7a6e5f', serif:true},
-  minimal:  {label:'Minimal',  bg:'#ffffff', ink:'#16161a', soft:'#70707a', serif:false},
-  midnight: {label:'Midnight', bg:'#101727', ink:'#f3efe6', soft:'#a7adbd', serif:true},
-  bloom:    {label:'Bloom',    bg:'#fff6f3', ink:'#2a1f24', soft:'#8a7279', serif:true},
-};
-const COLOURS = ['#b08d4a','#1f4e79','#7b2d3b','#2f6b4f','#5b3fd1','#d0603a','#111111'];
-let state = {tpl:'classic', accent:COLOURS[0], logo:null, list:[], idx:0, mode:'one'};
-
-// --- template picker
-for (const [k,t] of Object.entries(TEMPLATES)) {
-  const d = document.createElement('div');
-  d.className = 'tpl' + (k===state.tpl?' active':'');
-  d.style.background = t.bg;
-  d.style.boxShadow = `inset 0 0 0 4px ${t.bg}, inset 0 0 0 5px ${k==='minimal'?'#ddd':'#b08d4a'}`;
-  d.innerHTML = `<small style="color:${t.ink}">${t.label}</small>`;
-  d.onclick = () => { state.tpl=k; document.querySelectorAll('.tpl').forEach(e=>e.classList.remove('active')); d.classList.add('active'); draw(); };
-  $('templates').appendChild(d);
-}
-// --- colour picker
-COLOURS.forEach((c,i) => {
-  const s = document.createElement('div');
-  s.className = 'sw' + (i===0?' active':''); s.style.background = c;
-  s.onclick = () => setAccent(c, s);
-  $('swatches').appendChild(s);
-});
-const custom = document.createElement('input'); custom.type='color'; custom.value=COLOURS[0];
-custom.oninput = () => setAccent(custom.value, null);
-$('swatches').appendChild(custom);
-function setAccent(c, el){ state.accent=c; document.querySelectorAll('.sw').forEach(e=>e.classList.remove('active')); if(el) el.classList.add('active'); draw(); }
-
-$('date').valueAsDate = new Date();
-
-// --- helpers
-function wrap(text, maxW){
-  const words = text.split(/\s+/).filter(Boolean), lines=[]; let cur='';
-  for (const w of words){ const t = cur? cur+' '+w : w; if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur=w; } else cur=t; }
-  if (cur) lines.push(cur); return lines;
-}
-function fitFont(text, family, weight, start, maxW, min=60){
-  let s=start; do { ctx.font = `${weight} ${s}px ${family}`; s-=4; } while (ctx.measureText(text).width > maxW && s>min); return s+4;
-}
-function prettyDate(v){ if(!v) return ''; const d=new Date(v+'T00:00'); return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
-function hexA(hex,a){ const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
-function autoId(name, i){ let h=0; for(const ch of (name+$('heading').value+$('date').value)) h=(h*31+ch.charCodeAt(0))>>>0; return 'CERT-'+(h.toString(36).toUpperCase().padStart(6,'0').slice(0,6)); }
-
-function center(text, y){ ctx.textAlign='center'; ctx.fillText(text, W/2, y); }
-
-// --- decoration per template
-function frame(t, a){
-  ctx.fillStyle = t.bg; ctx.fillRect(0,0,W,H);
-  if (state.tpl==='classic' || state.tpl==='midnight'){
-    ctx.strokeStyle=a; ctx.lineWidth=10; ctx.strokeRect(70,70,W-140,H-140);
-    ctx.lineWidth=3; ctx.strokeRect(100,100,W-200,H-200);
-    // corner ornaments
-    for (const [x,y,sx,sy] of [[100,100,1,1],[W-100,100,-1,1],[100,H-100,1,-1],[W-100,H-100,-1,-1]]){
-      ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy); ctx.fillStyle=a;
-      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(150,0); ctx.lineTo(0,150); ctx.closePath(); ctx.globalAlpha=.12; ctx.fill(); ctx.globalAlpha=1;
-      ctx.beginPath(); ctx.arc(0,0,60,0,Math.PI/2); ctx.lineWidth=3; ctx.strokeStyle=a; ctx.stroke();
-      ctx.restore();
-    }
-  } else if (state.tpl==='minimal'){
-    ctx.fillStyle=a; ctx.fillRect(0,0,40,H);
-    ctx.fillStyle=hexA(a,.06); ctx.fillRect(40,0,W-40,260);
-  } else if (state.tpl==='bloom'){
-    const blob=(x,y,r,al)=>{ const g=ctx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,hexA(a,al)); g.addColorStop(1,hexA(a,0)); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); };
-    blob(0,0,900,.35); blob(W,H,1000,.3); blob(W,0,500,.15);
-    ctx.strokeStyle=hexA(a,.5); ctx.lineWidth=3; ctx.beginPath(); ctx.roundRect(120,120,W-240,H-240,60); ctx.stroke();
-  }
-}
-
-function seal(t, a, x, y, org){
-  const r=150;
-  ctx.save(); ctx.translate(x,y);
-  for (let i=0;i<36;i++){ ctx.rotate(Math.PI/18); ctx.fillStyle=a; ctx.beginPath(); ctx.moveTo(r+18,0); ctx.lineTo(r-8,-14); ctx.lineTo(r-8,14); ctx.fill(); }
-  ctx.fillStyle=a; ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.fill();
-  ctx.strokeStyle=t.bg; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(0,0,r-22,0,7); ctx.stroke();
-  if (state.logo){
-    const s=(r-40)*2, img=state.logo, k=Math.min(s/img.width,s/img.height);
-    ctx.save(); ctx.beginPath(); ctx.arc(0,0,r-30,0,7); ctx.clip(); ctx.fillStyle='#fff'; ctx.fill();
-    ctx.drawImage(img,-img.width*k/2,-img.height*k/2,img.width*k,img.height*k); ctx.restore();
-  } else emblem(t.bg);
-  ctx.restore();
-}
-
-// laurel wreath + star, drawn in the seal when there's no logo
-function emblem(col){
-  ctx.fillStyle=col; ctx.strokeStyle=col;
-  // star
-  ctx.beginPath();
-  for (let i=0;i<10;i++){ const r=i%2?20:46, a=-Math.PI/2+i*Math.PI/5; ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r-8); }
-  ctx.closePath(); ctx.fill();
-  // two laurel branches
-  for (const side of [-1,1]){
-    ctx.save(); ctx.scale(side,1);
-    ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,0,86,Math.PI*0.6,Math.PI*1.36); ctx.stroke();
-    for (let k=0;k<7;k++){
-      const a=Math.PI*(0.66+k*0.105), x=Math.cos(a)*86, y=Math.sin(a)*86;
-      for (const o of [-1,1]){
-        ctx.save(); ctx.translate(x,y); ctx.rotate(a+Math.PI+o*0.55);
-        ctx.beginPath(); ctx.ellipse(0,-13,5.5,13,0,0,7); ctx.fill(); ctx.restore();
-      }
-    }
-    ctx.restore();
-  }
-  // ribbon tie at the bottom
-  ctx.beginPath(); ctx.arc(0,86,5,0,7); ctx.fill();
-}
-
-function signature(name, role, x, y, t, a){
-  if (!name) return;
-  ctx.textAlign='center';
-  ctx.fillStyle=t.ink; ctx.font=`88px 'Great Vibes'`; ctx.fillText(name, x, y-30);
-  ctx.strokeStyle=hexA(t.ink,.5); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x-260,y); ctx.lineTo(x+260,y); ctx.stroke();
-  ctx.fillStyle=t.ink; ctx.font=`600 38px Inter`; ctx.fillText(name, x, y+60);
-  if (role){ ctx.fillStyle=t.soft; ctx.font=`400 32px Inter`; ctx.fillText(role, x, y+104); }
-}
-
-// --- the certificate
-function render(person){
-  const t=TEMPLATES[state.tpl], a=state.accent;
-  const serif = t.serif ? "'Cormorant Garamond'" : 'Inter';
-  const left = state.tpl==='minimal';
-  const cx = left ? 260 : W/2;
-  const align = left ? 'left' : 'center';
-  const maxW = left ? W-560 : W-700;
-  frame(t,a);
-  ctx.textAlign=align;
-
-  const org=$('org').value.trim();
-  ctx.fillStyle=a; ctx.font=`600 40px Inter`; ctx.letterSpacing='12px';
-  ctx.fillText((org||'CERTIFICATE').toUpperCase(), cx, left?170:300);
-  ctx.letterSpacing='0px';
-
-  const heading=$('heading').value;
-  ctx.fillStyle=t.ink;
-  const hs = fitFont(heading, t.serif?"'Playfair Display'":'Inter', t.serif?700:700, 128, maxW, 70);
-  ctx.font=`700 ${hs}px ${t.serif?"'Playfair Display'":'Inter'}`;
-  ctx.fillText(heading, cx, left?420:470);
-
-  ctx.fillStyle=t.soft; ctx.font=`${t.serif?'italic 500':'400'} 52px ${serif}`;
-  ctx.fillText($('presented').value, cx, left?560:610);
-
-  const name = person.name || 'Recipient Name';
-  ctx.fillStyle=t.ink;
-  const nfam = left ? 'Inter' : "'Great Vibes'";
-  const ns = fitFont(name, nfam, left?700:400, left?190:230, maxW, 90);
-  ctx.font=`${left?700:400} ${ns}px ${nfam}`;
-  ctx.fillText(name, cx, left?780:850);
-  ctx.strokeStyle=a; ctx.lineWidth=4; ctx.beginPath();
-  if (left){ ctx.moveTo(cx,830); ctx.lineTo(cx+700,830); } else { ctx.moveTo(W/2-650,900); ctx.lineTo(W/2+650,900); }
-  ctx.stroke();
-
-  ctx.fillStyle=t.soft; ctx.font=`500 50px ${serif}`;
-  const lines = wrap(person.reason ?? $('reason').value, left ? 1500 : 1600).slice(0,4);
-  lines.forEach((l,i)=>ctx.fillText(l, cx, (left?940:1000)+i*70));
-
-  // footer: date, seal, signatures
-  const by = H-330; let dateInId = false;
-  const s1=$('s1').value.trim(), s2=$('s2').value.trim();
-  ctx.textAlign='center';
-  if (left){
-    signature(s1,$('r1').value,W-1100,by,t,a);
-    signature(s2,$('r2').value,W-500,by,t,a);
-    ctx.textAlign='left'; ctx.fillStyle=t.ink; ctx.font=`600 38px Inter`; ctx.fillText(prettyDate($('date').value), cx, by+60);
-    ctx.fillStyle=t.soft; ctx.font=`400 32px Inter`; ctx.fillText('Date', cx, by+104);
-  } else {
-    seal(t,a,W/2,by-10,org);
-    if (s2){
-      signature(s1,$('r1').value,620,by,t,a); signature(s2,$('r2').value,W-620,by,t,a);
-      dateInId = true;
-    } else {
-      const dx = 620;
-      ctx.fillStyle=t.ink; ctx.font=`600 40px Inter`; ctx.fillText(prettyDate($('date').value), dx, by+60);
-      ctx.strokeStyle=hexA(t.ink,.5); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(dx-260,by); ctx.lineTo(dx+260,by); ctx.stroke();
-      ctx.fillStyle=t.soft; ctx.font=`400 32px Inter`; ctx.fillText('Date', dx, by+104);
-      signature(s1,$('r1').value,W-620,by,t,a);
-    }
-  }
-  if (left && state.logo){ const img=state.logo, k=Math.min(220/img.width,220/img.height); ctx.drawImage(img,W-200-img.width*k,90,img.width*k,img.height*k); }
-
-  const id = $('cid').value.trim() || autoId(name);
-  ctx.textAlign='center'; ctx.fillStyle=hexA(t.soft,.8); ctx.font=`400 26px Inter`;
-  ctx.letterSpacing='3px'; ctx.fillText((dateInId ? prettyDate($('date').value).toUpperCase()+'  ·  ' : '') + id, W/2, H-(state.tpl==='minimal'?70:140)); ctx.letterSpacing='0px';
-}
-
-function people(){
-  if (state.mode==='one') return [{name:$('name').value.trim()}];
-  return state.list;
-}
-function current(){ const p=people(); return p[Math.min(state.idx,p.length-1)] || {name:''}; }
-function draw(){
-  render(current());
-  const n=state.list.length;
-  $('count').textContent = n ? `${state.idx+1} of ${n}` : 'Add some names';
-  $('dl-zip').disabled = $('dl-merged').disabled = !n;
-}
-
-// --- bulk input
-function parseCSV(text){
-  const rows=[]; let row=[], cell='', q=false;
-  for (let i=0;i<text.length;i++){ const ch=text[i];
-    if (q){ if (ch==='"'){ if (text[i+1]==='"'){ cell+='"'; i++; } else q=false; } else cell+=ch; }
-    else if (ch==='"') q=true; else if (ch===','){ row.push(cell); cell=''; }
-    else if (ch==='\n'||ch==='\r'){ if (ch==='\r'&&text[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=''; }
-    else cell+=ch; }
-  if (cell||row.length){ row.push(cell); rows.push(row); }
-  return rows.filter(r=>r.some(c=>c.trim()));
-}
-function loadNames(){
-  state.list = $('names').value.split('\n').map(s=>s.trim()).filter(Boolean).map(name=>({name}));
-  state.idx = 0; draw();
-}
-$('names').addEventListener('input', loadNames);
-$('csv').addEventListener('change', async e => {
-  const f=e.target.files[0]; if(!f) return;
-  const rows=parseCSV(await f.text()); if(!rows.length) return;
-  const head=rows[0].map(h=>h.trim().toLowerCase());
-  let ni=head.indexOf('name'), ri=head.indexOf('reason'), body=rows.slice(1);
-  if (ni<0){ ni=0; body=rows; ri=-1; }
-  state.list = body.map(r=>({name:(r[ni]||'').trim(), ...(ri>=0 && r[ri]?.trim() ? {reason:r[ri].trim()} : {})})).filter(p=>p.name);
-  $('names').value = state.list.map(p=>p.name).join('\n');
-  state.idx=0; draw();
-});
-
-function setMode(m){
-  state.mode=m;
-  $('tab-one').classList.toggle('on',m==='one'); $('tab-bulk').classList.toggle('on',m==='bulk');
-  $('one').hidden = m!=='one'; $('bulk').hidden = m!=='bulk';
-  $('one-actions').hidden = m!=='one'; $('bulk-actions').hidden = m!=='bulk'; $('bulk-nav').hidden = m!=='bulk';
-  state.idx=0; draw();
-}
-$('tab-one').onclick=()=>setMode('one'); $('tab-bulk').onclick=()=>setMode('bulk');
-$('prev').onclick=()=>{ if(state.list.length){ state.idx=(state.idx-1+state.list.length)%state.list.length; draw(); } };
-$('next').onclick=()=>{ if(state.list.length){ state.idx=(state.idx+1)%state.list.length; draw(); } };
-
-$('logo').addEventListener('change', e => {
-  const f=e.target.files[0]; if(!f) return;
-  const img=new Image(); img.onload=()=>{ state.logo=img; $('logo-label').textContent='Logo: '+f.name; draw(); };
-  img.src=URL.createObjectURL(f);
-});
-
-document.querySelectorAll('aside input[type=text], aside input[type=date], #reason').forEach(el=>el.addEventListener('input', draw));
-
-// --- export
-const slug = s => (s||'certificate').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').toLowerCase() || 'certificate';
-function pdfFor(doc, first){
-  if (!first) doc.addPage();
-  doc.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210,undefined,'FAST');
-}
-function newDoc(){ return new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true}); }
-function save(blob, name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
-
-$('dl-pdf').onclick=()=>{ draw(); const d=newDoc(); pdfFor(d,true); d.save(slug($('name').value)+'.pdf'); };
-$('dl-png').onclick=()=>{ draw(); cv.toBlob(b=>save(b, slug($('name').value)+'.png'),'image/png'); };
-
-async function each(fn){
-  const list=state.list, keep=state.idx;
-  for (let i=0;i<list.length;i++){
-    state.idx=i; render(list[i]); await fn(list[i], i);
-    $('progress').textContent=`Making ${i+1} of ${list.length}…`;
-    if (i%5===4) await new Promise(r=>setTimeout(r));
-  }
-  state.idx=keep; draw(); $('progress').textContent=`Done. ${list.length} certificates.`;
-}
-$('dl-zip').onclick=async()=>{
-  const zip=new JSZip(), used={};
-  await each(p=>{ const d=newDoc(); pdfFor(d,true); let n=slug(p.name); used[n]=(used[n]||0)+1; if(used[n]>1) n+='-'+used[n]; zip.file(n+'.pdf', d.output('arraybuffer')); });
-  save(await zip.generateAsync({type:'blob'}), 'certificates.zip');
-};
-$('dl-merged').onclick=async()=>{
-  const d=newDoc(); await each((p,i)=>pdfFor(d,i===0)); d.save('certificates.pdf');
-};
-
-// draw once fonts are in
-Promise.all(["700 40px 'Playfair Display'","88px 'Great Vibes'","500 40px 'Cormorant Garamond'","italic 500 40px 'Cormorant Garamond'","600 40px Inter","400 40px Inter","500 40px Inter","700 40px Inter","500 40px 'Cormorant Garamond'","600 40px 'Playfair Display'"].map(f=>document.fonts.load(f))).finally(draw);
-draw();
-</script>
 </body>
 </html>
